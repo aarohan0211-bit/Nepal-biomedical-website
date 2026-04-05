@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nepal Bio-Medical Engineering & Diagnosis Trade Concern</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --teal: #0e7490;
+    --teal-light: #22d3ee;
+    --gold: #f59e0b;
+    --cream: #f8f4ee;
+    --white: #ffffff;
+    --gray: #64748b;
+    --light: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* -- NAV -- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(14,116,144,0.3);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+  }
+  .nav-logo-text span { color: var(--teal-light); font-size: 11px; font-family: 'DM Sans', sans-serif; font-weight: 400; display: block; }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 2px;
+    background: var(--teal-light);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-light) !important; color: var(--navy) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* -- HERO -- */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 70px 5% 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(14,116,144,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(34,211,238,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0d1f3a 50%, #071220 100%);
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(14,116,144,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,116,144,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 650px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(14,116,144,0.2);
+    border: 1px solid rgba(34,211,238,0.3);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--teal-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--teal-light); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--teal-light);
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(14,116,144,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(14,116,144,0.5); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal-light); background: rgba(14,116,144,0.1); }
+
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--teal-light);
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 45%;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: flex-end;
+  }
+
+  .hero-img-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border: 1px solid rgba(14,116,144,0.3);
+    position: relative;
+  }
+  .hero-img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img-card:nth-child(1) { width: 220px; height: 160px; }
+  .hero-img-card:nth-child(2) { width: 180px; height: 160px; margin-top: 32px; }
+  .hero-img-card:nth-child(3) { width: 200px; height: 140px; }
+
+  /* -- SECTION COMMON -- */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--teal-light);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* -- PRODUCTS -- */
+  #products {
+    background: var(--navy);
+    position: relative;
+  }
+  #products::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+
+  .products-header { text-align: center; }
+  .products-header .section-subtitle { margin-left: auto; margin-right: auto; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(34,211,238,0.2);
+    border-color: rgba(34,211,238,0.25);
+  }
+
+  .product-img-wrap {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #0d1f3a, #0e2a40);
+  }
+  .product-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    opacity: 0.9;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+  .product-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(10,22,40,0.8) 100%);
+  }
+
+  .product-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(14,116,144,0.9);
+    color: var(--teal-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .product-body {
+    padding: 24px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .product-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+  }
+  .product-features {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 20px;
+  }
+  .feature-chip {
+    background: rgba(14,116,144,0.15);
+    border: 1px solid rgba(14,116,144,0.3);
+    color: var(--teal-light);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .product-price span { font-size: 12px; font-weight: 400; font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.4); display: block; }
+
+  .btn-enquire {
+    background: transparent;
+    border: 1.5px solid rgba(34,211,238,0.4);
+    color: var(--teal-light);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-enquire:hover { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+
+  /* -- WHY US -- */
+  #why {
+    background: linear-gradient(180deg, var(--navy) 0%, #071220 100%);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 28px; }
+  .why-feature {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .why-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(14,116,144,0.3), rgba(34,211,238,0.1));
+    border: 1px solid rgba(34,211,238,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .why-feature h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .why-feature p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .why-visual {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+  }
+  .why-visual-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 32px;
+  }
+  .cert-badges {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .cert-badge {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(14,116,144,0.1);
+    border: 1px solid rgba(14,116,144,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: left;
+  }
+  .cert-badge-icon { font-size: 28px; }
+  .cert-badge-name { font-weight: 700; font-size: 14px; }
+  .cert-badge-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  /* -- CONTACT -- */
+  #contact {
+    background: #071220;
+    position: relative;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .contact-info p {
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-size: 15px;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(14,116,144,0.15);
+    border: 1px solid rgba(14,116,144,0.3);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-item-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--teal-light);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .contact-form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px;
+  }
+  .contact-form-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--teal-light); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select option { background: var(--navy); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--navy);
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* -- FOOTER -- */
+  footer {
+    background: #030d1a;
+    padding: 48px 5% 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .footer-logo-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: flex; gap: 32px;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-teal { color: var(--teal-light); }
+
+  /* -- MODAL -- */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #0d1f3a;
+    border: 1px solid rgba(34,211,238,0.2);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px; width: 90%;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+  .modal p { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 24px; }
+  .modal-close {
+    position: absolute; top: -10px; right: -10px;
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border: none; border-radius: 50%;
+    color: white; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal { position: relative; }
+  .modal-success {
+    display: none; text-align: center; padding: 20px 0;
+  }
+  .modal-success .success-icon { font-size: 48px; margin-bottom: 12px; }
+  .modal-success h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+  .modal-success p { font-size: 14px; }
+
+  /* -- SCROLL ANIMATIONS -- */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* -- RESPONSIVE -- */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 24px; }
+    .footer-top { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-text">
+      Nepal Bio-Medical
+      <span>Engineering & Diagnostic Trade Concern</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>
+      Trusted in Nepal Since Day One
+    </div>
+    <br><h10 class="hero-title">
+      Advanced Bio-Medical Equipment for Better Care
+    </h10>
+    <p class="hero-subtitle">
+      Nepal Bio-Medical Engineering & Diagnostic Trade Concern - your trusted partner for high-precision medical devices across hospitals, clinics, and care homes in Nepal.It is located in Tripureshwor, Kathmandu, Nepal.<br>We have been providing services for more than 15 yrs
+.Our products are tested in global market for high quality and performance gaained at home and adroad.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Equipment</a>
+      <a href="#contact" class="btn-secondary">Get a Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Product Lines</div>
+      </div>
+      <div>
+        <div class="stat-num">99.99%</div>
+        <div class="stat-label">Authentic Devices</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Support</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-card">
+      <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=440&q=80" alt="Patient Monitor"/>
+    </div>
+    <div class="hero-img-card">
+      <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=360&q=80" alt="Medical Equipment"/>
+    </div>
+    <div class="hero-img-card">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&q=80" alt="Hospital"/>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header fade-up">
+    <div class="section-label">Our Catalogue</div>
+    <h2 class="section-title">Medical Equipment<br>Built for Nepal</h2>
+    <p class="section-subtitle">From critical care to respiratory support - we supply precision-grade biomedical equipment at accessible price points.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- 1. Patient Monitor -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/31B5NKqxXHL._AC_UF1000,1000_QL80_.jpg" alt="Patient Monitor"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Critical Care</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Patient Monitor</div>
+        <div class="product-desc">Comprehensive 5-parameter vital signs monitoring system - ideal for ICU, OT, and general wards.</div>
+        <div class="product-features">
+          <span class="feature-chip">ECG</span>
+          <span class="feature-chip">SpO2</span>
+          <span class="feature-chip">Respiration</span>
+          <span class="feature-chip">Temperature</span>
+          <span class="feature-chip">Pulse Rate</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 50,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Patient Monitor')">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Portable Ultrasound -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://img.medicalexpo.com/images_me/photo-g/79344-18205873.jpg" alt="Portable Ultrasound"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Diagnostic Imaging</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Portable Ultrasound</div>
+        <div class="product-desc">Allows operators to scan patients immediately at the bedside, reducing delays in treatment and enhancing physical exams.</div>
+        <div class="product-features">
+          <span class="feature-chip">Bedside Scanning</span>
+          <span class="feature-chip">Portable</span>
+          <span class="feature-chip">Instant Results</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 4,00,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Portable Ultrasound')">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Infusion Pump -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtCXC2qC9EPCkiebOx8slIO-LVDiHnE3mekA&s" alt="Infusion Pump"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Fluid Management</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Infusion Pump</div>
+        <div class="product-desc">Delivers fluids - such as nutrients, blood, or medications like antibiotics and insulin - into a patient's body in controlled, precise amounts.</div>
+        <div class="product-features">
+          <span class="feature-chip">Precise Dosing</span>
+          <span class="feature-chip">IV Compatible</span>
+          <span class="feature-chip">Drug Library</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 45,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Infusion Pump')">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Syringe Pump -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxW65JGKIrFPqcxMQFHHYLPz9DmkFC0X3hxA&s" alt="Syringe Pump"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Injection Therapy</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Syringe Pump</div>
+        <div class="product-desc">Allows simultaneous injection and precise mixing of reagents for accurate medication delivery in clinical environments.</div>
+        <div class="product-features">
+          <span class="feature-chip">Simultaneous Injection</span>
+          <span class="feature-chip">Reagent Mixing</span>
+          <span class="feature-chip">High Accuracy</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 40,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Syringe Pump')">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. BiPAP Machine -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTClxBmgLXWCduWXD0Y04FzMYGzMhUR8sQicA&s" alt="BiPAP Machine"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Respiratory Support</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">BI-PAP Machine</div>
+        <div class="product-desc">Assists breathing by delivering pressurized air through a mask - alternating between high pressure for inhaling and low pressure for exhaling.</div>
+        <div class="product-features">
+          <span class="feature-chip">Leak Alert</span>
+          <span class="feature-chip">Auto-Pressure</span>
+          <span class="feature-chip">Dual-Mode</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 50,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('BiPAP Machine')">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Air Mattress -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9dwS7OeZwJnl_GGHXcmoTmNHfxK8J5r-h7Q&s" alt="Medical Air Mattress"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Patient Care</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Medical Air Mattress</div>
+        <div class="product-desc">A specialized, electrically powered device designed for hospital, nursing home, and home care environments to prevent pressure sores.</div>
+        <div class="product-features">
+          <span class="feature-chip">Electric-Powered</span>
+          <span class="feature-chip">Hospital Grade</span>
+          <span class="feature-chip">Home Care</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 2,500
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Medical Air Mattress')">Enquire</a>
+        </div>
+      </div>
+    </div>
+ <!-- 7. Wheel-Chair -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://vmscart.com/cdn/shop/files/VMSCarelineFoldableWheelchairSELECTPLUSProfileImage-1.png?v=1739181443&width=1946" alt="Wheel-Chair"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Walking Support</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">WheelChair</div>
+        <div class="product-desc">It enables movement, relieving pressure through specialized seating, improving self-confidence, promoting social participation, and preventing secondary injuries related to immobility. </div>
+        <div class="product-features">
+          <span class="feature-chip">Durable Frames</span>
+          <span class="feature-chip">Used Lightweight Materials</span>
+          <span class="feature-chip">Adjustable Seat Size</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 6,500
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Wheel-Chairss')">Enquire</a>
+        </div>
+      </div>
+    </div>
+<!-- 8. Wheel-Chair With Handbrake -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://tiimg.tistatic.com/fp/8/008/572/powder-coated-manul-wheelchair-with-attendant-brakes-122.jpg" alt="Wheel-Chair With Handbrake"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Walking Support</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">WheelChair With Handbrake</div>
+        <div class="product-desc"> Prevents unintended movement, ensuring the chair remains stable, secure, and stationary. </div>
+        <div class="product-features">
+          <span class="feature-chip">Scissor Brakes</span>
+          <span class="feature-chip">Automatic Locking</span>
+          <span class="feature-chip">Easy Installation</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 7,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Wheel-Chair With Handbrakes' )">Enquire</a>
+        </div>
+      </div>
+    </div>
+<!-- 9. Commode Wheelchair -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEARVpo9y8TRI2cDcBU6H8cQ4uBwOqjvK_Bg&s" alt="Commode WheelChair"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Bedside Commode</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Commode Wheelchair</div>
+        <div class="product-desc"> Prevents unintended movement, ensuring the chair remains stable, secure, and stationary. </div>
+        <div class="product-features">
+          <span class="feature-chip">Removable Bucket/Pan</span>
+          <span class="feature-chip">Foldable Design</span>
+          <span class="feature-chip">Comfort Seating</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 8,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Commode Wheelchair' )">Enquire</a>
+        </div>
+      </div>
+    </div>
+<!-- 10. 5-litres Oxygen Concentrator -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://files.catbox.moe/v2i3wn.png" alt="5-litres Oxygen Concentrator"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Oxygen generator</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">5-litres Oxygen Concentrator</div>
+        <div class="product-desc">Provide supplemental oxygen to individuals who have difficulty getting enough oxygen from the air.</div>
+        <div class="product-features">
+          <span class="feature-chip">Adjustable Oxygen Flow</span>
+          <span class="feature-chip">Nebulizer Function</span>
+          <span class="feature-chip">User-Friendly Controls</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 42,000
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('5-litres Oxygen Concentrator' )">Enquire</a>
+        </div>
+      </div>
+    </div>
+<!-- 11. Digital Upper Arm Blood Pressure -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/61T4p3kORuL.jpg"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Digital Sphygmomanometer</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Digital Blood-Pressure Machine </div>
+        <div class="product-desc">Measures systolic and diastolic blood pressure along with pulse rate using the oscillometric method.</div>
+        <div class="product-features">
+          <span class="feature-chip">Oscillometric Measurement</span>
+          <span class="feature-chip">Digital Display</span>
+          <span class="feature-chip">Irregular Heartbeat Detection</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR  
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('Digital Blood-Pressure Machine' )">Enquire</a>
+        </div>
+      </div>
+    </div>
+<!-- 12. Glucometer -->
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWMadrn9kSr2oid-X8pKau11DGVLsa-ZpYDg&s"/>
+        <div class="product-img-overlay"></div>
+        <div class="product-tag">Glucometer</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Blood Glucose Meter</div>
+        <div class="product-desc">Measure the concentration of glucose (sugar) in the blood, providing fast results to help individuals manage diabetes.</div>
+        <div class="product-features">
+          <span class="feature-chip">Small Blood Sample</span>
+          <span class="feature-chip">Ease of Use</span>
+          <span class="feature-chip">Rapid Results</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            NPR 
+            <span>Per Unit</span>
+          </div>
+          <a href="#contact" class="btn-enquire" onclick="openModal('5-litres Oxygen Concentrator' )">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+</div>
+</section>
+
+<section id="why">
+  <div class="why-grid">
+    <div class="fade-up">
+      <u><center><h2 class="section-title">Our Promise</h2></center></u><br>
+     <br> <h5 class="section-title">Why Choose<br>Nepal Bio-Medical?</h5>
+      <p class="section-subtitle">We've built our reputation on quality, reliability, and genuine after-sales care across Nepal.</p>
+      <div class="why-features">
+        <div class="why-feature">
+          <div>
+            <u><h4>Authentic Equipment :</h4></u>
+            <p>Every device we supply is factory-certified and tested against international medical standards before delivery.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div>
+           <u> <h4>After-Sales Service :</h4></u>
+            <p>Our biomedical engineers provide ongoing maintenance support across Kathmandu and beyond.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div>
+            <u><h4>Emergency Support :</h4></u>
+            <p>Critical equipment failure? We also offer emergency-situation on Saturday support so your facility never has to compromise on care.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div>
+            <u><h4>Nepal-Friendly Pricing :</h4></u>
+            <p>We price our equipment to be accessible for public hospitals, private clinics, and home care setups across Nepal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual fade-up">
+     <h3> <div class="why-visual-title">Our Commitment</div></h3>
+      <div class="cert-badges">
+        <div class="cert-badge">
+          <div>
+            <u><div class="cert-badge-name">International Quality Standards :</div></u>
+            <div class="cert-badge-desc">All products sourced from globally certified manufacturers</div>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div>
+            <u><div class="cert-badge-name">Prompt Delivery Across Nepal :</div></u>
+            <div class="cert-badge-desc">Fast, secure delivery from our Kathmandu warehouse</div>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div>
+            <u><div class="cert-badge-name">Dedicated Customer Support :</div></u>
+            <div class="cert-badge-desc">Sun - Fri 10AM - 8PM, Emergency on Saturday</div>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div>
+            <u><div class="cert-badge-name">Biomedical Expertise :</div></u>
+            <div class="cert-badge-desc">Trained engineers for demo & calibration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Talk<br>Equipment</h2>
+      <p>Reach us at our Kathmandu office. Our team is ready to help you find the right biomedical solution for your facility.</p><br>
+
+      <br><div class="contact-items">
+        <div class="contact-item">
+          <div>
+            <div class="contact-item-label">Office:</div>
+        <div class="contact-item-value">Nepal Bio-Medical Engineering & Diagnosis Trade Concern<br>Tripureshwor, Kathmandu</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div>
+            <div class="contact-item-label">Phone:</div>
+            <div class="contact-item-value">+977-984-7339141<br>+977-981-3221149</div>
+          </div>
+        </div>
+        <div class="contact-item"> 
+          <div>
+            <div class="contact-item-label">Email:</div>
+            <div class="contact-item-value">santoshkunal0978@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div>
+            <div class="contact-item-label">Office Hours:</div>
+            <div class="contact-item-value">Sun - Fri: 10AM - 8PM<br>Saturday: On Emergency-Situation Only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card fade-up">
+      <h4>Send Us an Enquiry</h4>
+      <div id="form-area">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Full name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+977 ..."/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+<label for="Product if Intersest">Select products (hold Ctrl/Cmd to select multiple):</label>
+<select name="Product" id="sports" multiple size="4">
+  
+            <option>Patient Monitor</option>
+            <option>Portable Ultrasound</option>
+            <option>Infusion Pump</option>
+            <option>Syringe Pump</option>
+            <option>BiPAP Machine</option>
+            <option>Medical Air Mattress</option>
+<option>Wheel-Chair</option>
+<option>Wheel-Chair With Handbrake</option>
+<option>5-litres Oxygen Concentrator</option>
+<option>Digital Blood-Pressure Machine</option>
+<option>Rapid Results</option>
+            <option>Other / General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" placeholder="Tell us about your requirements, quantity, or any questions..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Send Enquiry </button>
+      </div>
+      <div class="modal-success" id="form-success">
+        <div class="success-icon">?</div>
+        <h4>Enquiry Sent!</h4>
+        <p>Thank you for reaching out. Our team will contact you within 24 hours (Sun - Fri 10AM - 8PM).We are glad to work together with you and finally bring you the 
+satisfied products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-text">Nepal Bio-Medical Engineering & Diagnosis Trade Concern </div><br> Tripureshwor, Kathmandu
+    </div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Nepal Bio-Medical Engineering & Diagnosis Trade Concern. All rights reserved.</div>
+    <div><span class="footer-teal">Made with promise for better healthcare in Nepal</span></div>
+  </div>
+</footer>
+
+<!-- ENQUIRE MODAL -->
+<div class="modal-overlay" id="enquireModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">?</button>
+    <h3 id="modal-product-name">Product Enquiry</h3>
+    <p>Fill in your details and we'll get back to you within 24 hours.</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="modal-name" placeholder="Full name"/>
+    </div>
+    <div class="form-group">
+      <label>Phone / Email</label>
+      <input type="text" id="modal-contact" placeholder="+977 ... or email"/>
+    </div>
+    <div class="form-group">
+      <label>Message (optional)</label>
+      <textarea id="modal-message" placeholder="Quantity, questions, etc." style="min-height:80px"></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitModal()">Send Enquiry ?</button>
+  </div>
+</div>
+
+<script>
+  // Scroll animation
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Modal
+  function openModal(name) {
+    document.getElementById('modal-product-name').textContent = name + ' — Enquiry';
+    document.getElementById('enquireModal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('enquireModal').classList.remove('open');
+  }
+  document.getElementById('enquireModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function submitModal() {
+    const name = document.getElementById('modal-name').value.trim();
+    const contact = document.getElementById('modal-contact').value.trim();
+    if (!name || !contact) { alert('Please fill in your name and contact.'); return; }
+    closeModal();
+    alert('? Enquiry sent! We will contact you within 24 hours.');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || !email) { alert('Please fill in your name and email.'); return; }
+    document.getElementById('form-area').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
